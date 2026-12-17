@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUBG Mobile Market | UC va Akkauntlar Savdosi</title>
+    <style>
+        :root {
+            --bg-dark: #0b0e14;
+            --card-bg: #151a24;
+            --primary: #f59e0b; /* PUBG Oltin/Sariq rangi */
+            --primary-hover: #d97706;
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --accent: #3b82f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        header {
+            background: rgba(21, 26, 36, 0.95);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #262f40;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--text-main);
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at center, #1e2638 0%, var(--bg-dark) 70%);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: #000;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, background 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary);
+            padding-left: 15px;
+        }
+
+        /* Grid Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #262f40;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .badge {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+
+        .card ul {
+            list-style: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .card ul li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: "✓";
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Payment Methods */
+        .payments {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .pay-box {
+            background: var(--card-bg);
+            padding: 15px 30px;
+            border-radius: 10px;
+            border: 1px solid #262f40;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        /* Modal (Buyurtma oynasi) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid var(--primary);
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #374151;
+            background: var(--bg-dark);
+            color: #fff;
+            outline: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #262f40;
+            color: var(--text-muted);
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="logo">PUBG<span>MARKET</span></div>
+        <nav>
+            <a href="#uc">UC Sotib olish</a>
+            <a href="#accounts">Akkauntlar</a>
+            <a href="#payments">To'lov turlari</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Tezkor va Ishonchli <span>PUBG Mobile</span> Savdo Markazi</h1>
+        <p>ID orqali 1 daqiqada UC tushirish, tekshirilgan akkauntlar oldi-sotdisi va kafolatlangan xizmat.</p>
+        <a href="#uc" class="btn">Xaridni boshlash</a>
+    </section>
+
+    <!-- UC Section -->
+    <section id="uc" class="container">
+        <h2 class="section-title">UC Paketlar (ID orqali)</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="badge">Boshlang'ich</span>
+                <h3>60 UC</h3>
+                <div class="price">12 000 so'm</div>
+                <button class="btn" onclick="openModal('60 UC - 12 000 so\'m')">Sotib olish</button>
+            </div>
+            <div class="card">
+                <span class="badge">Ommabop</span>
+                <h3>325 UC</h3>
+                <div class="price">58 000 so'm</div>
+                <button class="btn" onclick="openModal('325 UC - 58 000 so\'m')">Sotib olish</button>
+            </div>
+            <div class="card">
+                <span class="badge">RP Uchun</span>
+                <h3>660 UC</h3>
+                <div class="price">115 000 so'm</div>
+                <button class="btn" onclick="openModal('660 UC - 115 000 so\'m')">Sotib olish</button>
+            </div>
+            <div class="card">
+                <span class="badge">Pro Paket</span>
+                <h3>1800 UC</h3>
+                <div class="price">290 000 so'm</div>
+                <button class="btn" onclick="openModal('1800 UC - 290 000 so\'m')">Sotib olish</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accounts Section -->
+    <section id="accounts" class="container">
+        <h2 class="section-title">Sotuvdagi Akkauntlar</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="badge">Kafolatlangan</span>
+                <h3>Lednik M416 (4-LVL)</h3>
+                <div class="price">450 000 so'm</div>
+                <ul>
+                    <li>Lvl: 68 | RP: 100 (S14-S19)</li>
+                    <li>Ulanish: Faqat Pochta (toza)</li>
+                    <li>12 ta Mifik kiyimlar</li>
+                </ul>
+                <button class="btn" onclick="openModal('Akkaunt: Lednik M416 - 450 000 so\'m')">Xarid qilish</button>
+            </div>
+            <div class="card">
+                <span class="badge">VIP Akkaunt</span>
+                <h3>Fir'avn X-Suit + 3 Prokachka</h3>
+                <div class="price">1 200 000 so'm</div>
+                <ul>
+                    <li>Lvl: 74 | Conqueror ramka</li>
+                    <li>Ulanish: Twitter + Pochta</li>
+                    <li>45+ Mifik, Sportkar skin</li>
+                </ul>
+                <button class="btn" onclick="openModal('Akkaunt: Fir\'avn X-Suit - 1 200 000 so\'m')">Xarid qilish</button>
